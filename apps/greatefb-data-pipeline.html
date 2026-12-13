@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GreatEFB Data Pipeline &mdash; Russ Longdon</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">&#9992;</span>
+      Russ Longdon
+    </a>
+    <div class="header-flex">
+      <nav class="site-nav">
+        <a href="../software-hardware.html">Software &amp; Hardware</a>
+        <a href="../aviation.html">Aviation Stuff</a>
+        <a href="../commercial-products.html">Commercial Work</a>
+        <a href="../faqs.html">FAQs</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<section class="app-detail-header">
+  <div class="wrap">
+    <a class="back-link" href="../software-hardware.html">&larr; All projects</a>
+    <div class="app-icon" style="background:#8a6d3b;">&#128736;&#65039;</div>
+    <h1>GreatEFB Data Pipeline</h1>
+    <p class="tagline">The offline data pipeline that builds GreatEFB's map data &mdash; sectional charts, airspace, airports, and elevation tiles from FAA source data.</p>
+    <div style="display: flex; align-items: center; gap: 16px; margin-top: 16px; flex-wrap: wrap;">
+      <span class="status-badge status-live" data-tip="Production pipeline in regular use." tabindex="0">Stable</span>
+      <p style="font-size: 0.9rem; color: var(--text-muted); margin: 0;"><em>Living portfolio — everything subject to change.</em></p>
+    </div>
+  </div>
+</section>
+
+<section class="app-detail-body">
+  <div class="wrap">
+    <h2>What it does</h2>
+    <p>GreatEFB doesn't fetch or render its own map data live &mdash; it ships with pre-built regional data generated offline by this pipeline. It's built specifically to feed <a href="greatefb.html">GreatEFB</a>, but it's a substantial project in its own right: pulling FAA source data, converting it into app-ready formats, and serving it to the tablet.</p>
+
+    <h2>Why is the pipeline necessary?</h2>
+    <p>Aviation data exists, but not in a format a tablet can efficiently display. The FAA provides sectional charts as huge raster images, airspace as shapefiles, and airport data in CSV format. These raw sources are too large and unsuitable for real-time processing on a tablet. The pipeline solves this by preprocessing everything once: chopping charts into map tiles, baking elevation into compact image formats, and indexing airspace/airport data into searchable databases. The tablet receives pre-digested data it can render instantly, without needing an internet connection or doing heavy computation mid-flight.</p>
+
+    <h2>Highlights</h2>
+    <ul>
+      <li>Chart Generator converts FAA sectional charts into optimized MBTiles using GDAL</li>
+      <li>Elevation baking produces grayscale elevation tiles, region by region</li>
+      <li>Airspace Builder pulls Class B/C/D/E and Special Use Airspace from the FAA's ArcGIS REST API into regional SQLite databases</li>
+      <li>AIS Builder builds airport/navaid supplement databases from FAA NASR/NFDC data</li>
+      <li>A Flask-based regional HTTP server serves the built data (elevation, charts, airports, navaids, airspace) to the GreatEFB tablet app</li>
+      <li>Script Director orchestrates the whole pipeline &mdash; elevation bake, airspace/AIS builders, NASR download+parse, and the update server</li>
+      <li>All data is organized into regions aligned with the FAA's chart supplement regions</li>
+    </ul>
+
+    <div style="text-align: center; margin: 32px 0;">
+      <a href="../assets/FlaskServer.png" target="_blank" class="link-unstyled">
+        <img src="../assets/FlaskServer.png" alt="Flask server architecture" style="max-width: 400px; height: auto; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); cursor: pointer;">
+      </a>
+    </div>
+
+    <div class="detail-meta">
+      <div><strong>Data sources</strong>FAA 28-day NASR, FAA AIS ArcGIS REST API, FAA NFDC</div>
+      <div><strong>Produces</strong>MBTiles charts, elevation tiles, airspace/airport SQLite databases</div>
+      <div><strong>Serving</strong>Flask regional HTTP server</div>
+      <div><strong>Orchestration</strong>Script Director</div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Russ Longdon — software, hardware, and CNC projects.</p>
+    <p class="footer-disclaimer">Living portfolio — everything subject to change.</p>
+    <p class="last-updated">Last updated: October 21, 2026</p>
+    <div style="margin-top: 16px; display: flex; align-items: center; gap: 12px;">
+      <span class="footer-copyright-text">&copy; 2026 Russell Longdon. All rights reserved.</span>
+      <a href="../attributions.html" class="footer-attribution-badge">Attributions</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

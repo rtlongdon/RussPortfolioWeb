@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Approach Trainer Companion &mdash; Russ Longdon</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">&#9992;</span>
+      Russ Longdon
+    </a>
+    <div class="header-flex">
+      <nav class="site-nav">
+        <a href="../software-hardware.html">Software &amp; Hardware</a>
+        <a href="../aviation.html">Aviation Stuff</a>
+        <a href="../commercial-products.html">Commercial Work</a>
+        <a href="../faqs.html">FAQs</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<section class="app-detail-header">
+  <div class="wrap">
+    <a class="back-link" href="../software-hardware.html">&larr; All projects</a>
+    <div class="app-icon" style="background:#0e9488;">&#127919;</div>
+    <h1>Approach Trainer Companion</h1>
+    <p class="tagline">A physical BLE knob built on ESP32, giving Approach Trainer tactile altitude bug and baro control &mdash; without needing Dynon SkyView present.</p>
+    <div style="display: flex; align-items: center; gap: 16px; margin-top: 16px; flex-wrap: wrap;">
+      <span class="status-badge status-dev" data-tip="Validated on the bench &mdash; not yet flown in the aircraft." tabindex="0">Bench validated</span>
+      <p style="font-size: 0.9rem; color: var(--text-muted); margin: 0;"><em>Living portfolio — everything subject to change.</em></p>
+    </div>
+  </div>
+</section>
+
+<section class="app-detail-body">
+  <div class="wrap">
+    <h2>What it does</h2>
+    <p>Approach Trainer normally draws its altitude and baro data from Dynon SkyView. This companion knob supplies that same input directly from its own onboard barometric sensor over Bluetooth Low Energy, so Approach Trainer can be used standalone &mdash; on the bench, or in any aircraft, with no SkyView connection required &mdash; while still giving a physical, panel-like feel instead of touchscreen taps.</p>
+
+    <h2>Highlights</h2>
+    <ul>
+      <li>Altitude knob with integrated barometric sensor, bench-validated over BLE</li>
+      <li>Pairs directly with Approach Trainer, removing the dependency on a live SkyView connection</li>
+      <li>Push-button input for mode switching</li>
+      <li>Second knob (OBS/course select) planned, not yet wired</li>
+    </ul>
+
+    <h2>Why a separate altitude sensor?</h2>
+    <p>Aircraft altimeters read pressure from the static source on the fuselage, but airflow around the aircraft distorts that pressure reading at different speeds and attitudes &mdash; this is static source error. The barometric sensor inside the Companion knob reads true ambient pressure directly, unaffected by the aircraft's airflow. By trimming the Companion's altitude against your aircraft's altimeter, you can null out your aircraft's static error and give Approach Trainer accurate reference altitude.</p>
+
+    <h2>Status</h2>
+    <p>Hardware has arrived and the altitude/baro/BLE path is validated on the bench. Next step is wiring up the OBS knob.</p>
+
+    <div class="detail-meta">
+      <div><strong>Platform</strong>ESP32</div>
+      <div><strong>Link</strong>Bluetooth Low Energy</div>
+      <div><strong>Pairs with</strong>Approach Trainer</div>
+      <div><strong>Status</strong>Bench-validated, OBS knob pending</div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Russ Longdon — software, hardware, and CNC projects.</p>
+    <p class="footer-disclaimer">Living portfolio — everything subject to change.</p>
+    <p class="last-updated">Last updated: October 21, 2026</p>
+    <div style="margin-top: 16px; display: flex; align-items: center; gap: 12px;">
+      <span class="footer-copyright-text">&copy; 2026 Russell Longdon. All rights reserved.</span>
+      <a href="../attributions.html" class="footer-attribution-badge">Attributions</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

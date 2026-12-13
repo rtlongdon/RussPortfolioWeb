@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GreatEFB &mdash; Russ Longdon</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">&#9992;</span>
+      Russ Longdon
+    </a>
+    <div class="header-flex">
+      <nav class="site-nav">
+        <a href="../software-hardware.html">Software &amp; Hardware</a>
+        <a href="../aviation.html">Aviation Stuff</a>
+        <a href="../commercial-products.html">Commercial Work</a>
+        <a href="../faqs.html">FAQs</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<section class="app-detail-header">
+  <div class="wrap">
+    <a class="back-link" href="../software-hardware.html">&larr; All projects</a>
+    <div class="app-icon" style="background:#1f9d55;">&#128506;</div>
+    <h1>GreatEFB</h1>
+    <p class="tagline">An Android tablet EFB (Electronic Flight Bag) moving map application for experimental aircraft. Runs standalone, and is enriched by a Dynon SkyView datastream when available.</p>
+    <div style="display: flex; align-items: center; gap: 16px; margin-top: 16px; flex-wrap: wrap;">
+      <span class="status-badge status-live" data-tip="Used in the aircraft on everyday flights &mdash; not a claim that the app is finished or bug-free." tabindex="0">Used in flight</span>
+      <p style="font-size: 0.9rem; color: var(--text-muted); margin: 0;"><em>Living portfolio — everything subject to change.</em></p>
+    </div>
+  </div>
+</section>
+
+<section class="app-detail-body">
+  <div class="wrap">
+    <h2>What it does</h2>
+    <p>GreatEFB is a full-featured electronic flight bag that displays a moving map with airspace and airport overlays. It runs standalone using the tablet's own GPS stream, and optionally integrates with Dynon SkyView over WiFi &mdash; a SkyView datastream enriches the display and data with GDL90 traffic, NEXRAD weather, and other in-flight data. Useful whether or not SkyView is present.</p>
+
+    <h2>Highlights</h2>
+    <ul>
+      <li>Live moving map that runs standalone on the tablet's own GPS; a Dynon SkyView datastream enriches the display with GDL90 traffic, NEXRAD weather, and other in-flight data</li>
+      <li>Airspace and airport overlays, including TFRs</li>
+      <li>Flight plan mode with rubber-banding to adjust a route in flight</li>
+      <li>Weather data integration</li>
+      <li>NOTAM access through the FAA's NOTAM Management Service (NMS), using production-level credentials issued by the FAA</li>
+      <li>Portrait-first layout for 7"+ tablets, with landscape/phone support</li>
+      <li>Transparently shares SkyView's UDP streams with up to three sibling apps (Approach Trainer, EFIS Display, SFD Android) running on the same tablet</li>
+      <li>GPS either from the SkyView datastream or the tablet's internal GPS</li>
+      <li>Routinely used in the aircraft on everyday flights alongside active development</li>
+    </ul>
+
+    <h2>Screenshots</h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 20px 0;">
+      <a href="../assets/screen1.png" target="_blank" class="link-unstyled">
+        <img src="../assets/screen1.png" alt="GreatEFB map view" class="clickable-image">
+      </a>
+      <a href="../assets/screen2.png" target="_blank" class="link-unstyled">
+        <img src="../assets/screen2.png" alt="GreatEFB airspace overlay" class="clickable-image">
+      </a>
+      <a href="../assets/screen3.png" target="_blank" class="link-unstyled">
+        <img src="../assets/screen3.png" alt="GreatEFB flight planning" class="clickable-image">
+      </a>
+      <a href="../assets/screen4.png" target="_blank" class="link-unstyled">
+        <img src="../assets/screen4.png" alt="GreatEFB landscape mode" class="clickable-image">
+      </a>
+      <a href="../assets/screen5.png" target="_blank" class="link-unstyled">
+        <img src="../assets/screen5.png" alt="GreatEFB menu" class="clickable-image">
+      </a>
+    </div>
+
+    <h2>Data generation tooling</h2>
+    <p>GreatEFB's map data (sectional charts, airspace, airports, elevation tiles) is built by a separate offline pipeline &mdash; see <a href="greatefb-data-pipeline.html">GreatEFB Data Pipeline</a>.</p>
+
+    <h2>Documentation</h2>
+    <ul>
+      <li><a href="../docs/greatefb/USER_MANUAL.html">User Manual</a> — Detailed guide to features and usage</li>
+      <li><a href="../docs/greatefb/SALES_SHEET.html">Highlights</a> — Product overview and capabilities</li>
+    </ul>
+
+    <div class="detail-meta">
+      <div><strong>Platform</strong>Android (Kotlin)</div>
+      <div><strong>Data source</strong>Tablet GPS (standalone); Dynon SkyView UDP optional (ports 49155, 8384)</div>
+      <div><strong>Map engine</strong>MapLibre</div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Russ Longdon — software, hardware, and CNC projects.</p>
+    <p class="footer-disclaimer">Living portfolio — everything subject to change.</p>
+    <p class="last-updated">Last updated: October 21, 2026</p>
+    <div style="margin-top: 16px; display: flex; align-items: center; gap: 12px;">
+      <span class="footer-copyright-text">&copy; 2026 Russell Longdon. All rights reserved.</span>
+      <a href="../attributions.html" class="footer-attribution-badge">Attributions</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

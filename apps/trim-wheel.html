@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trim Wheel &mdash; Russ Longdon</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">&#9992;</span>
+      Russ Longdon
+    </a>
+    <div class="header-flex">
+      <nav class="site-nav">
+        <a href="../software-hardware.html">Software &amp; Hardware</a>
+        <a href="../aviation.html">Aviation Stuff</a>
+        <a href="../commercial-products.html">Commercial Work</a>
+        <a href="../faqs.html">FAQs</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<section class="app-detail-header">
+  <div class="wrap">
+    <a class="back-link" href="../software-hardware.html">&larr; All projects</a>
+    <div class="app-icon" style="background:#c0392b;">&#128734;</div>
+    <h1>Trim Wheel</h1>
+    <p class="tagline">A rotary-encoder trim wheel that replaces a momentary trim switch, giving proportional trim control instead of just on/off.</p>
+    <div style="display: flex; align-items: center; gap: 16px; margin-top: 16px; flex-wrap: wrap;">
+      <span class="status-badge status-dev" data-tip="Actively being built &mdash; mechanical prototype fitted and custom PCB in progress, not yet bench validated." tabindex="0">In development</span>
+      <p style="font-size: 0.9rem; color: var(--text-muted); margin: 0;"><em>Living portfolio — everything subject to change.</em></p>
+    </div>
+  </div>
+</section>
+
+<section class="app-detail-body">
+  <div class="wrap">
+    <h2>What it does</h2>
+    <p>The aircraft's stock electric trim control is a momentary switch &mdash; on or off, no proportional control. This project replaces that switch with a quadrature-encoder wheel that reads position and turn rate, then drives the trim servo motor through an H-bridge at a rate proportional to how fast the wheel is turned &mdash; with a dead zone around center and a safety relay cutout so the motor can't run unless the controller commands it.</p>
+
+    <h2>Highlights</h2>
+    <ul>
+      <li>Replaces a momentary on/off trim switch with proportional control, driven by how fast the wheel is turned</li>
+      <li>Quadrature rotary encoder senses wheel rotation</li>
+      <li>Motor control state machine with a dead zone, pulse-width drive, and a safety relay that opens by default</li>
+      <li>Custom KiCad PCB ("WheelEtrim") designed and sent out for fabrication</li>
+      <li>Firmware prototyped on TI MSPM0L1306</li>
+      <li>3D-printed encoder mount/hub and mechanical hardware, with a fit-check mock-up installed in the aircraft floor</li>
+    </ul>
+
+    <div class="detail-meta">
+      <div><strong>Sensor</strong>LPD3806 600 PPR quadrature encoder</div>
+      <div><strong>Controller</strong> TI MSPM0L1306 (target)</div>
+      <div><strong>PCB</strong>Custom KiCad design (WheelEtrim)</div>
+      <div><strong>Status</strong>Mechanical fit-check installed, electronics bench tested and briefly tried in flight</div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Russ Longdon — software, hardware, and CNC projects.</p>
+    <p class="footer-disclaimer">Living portfolio — everything subject to change.</p>
+    <p class="last-updated">Last updated: October 21, 2026</p>
+    <div style="margin-top: 16px; display: flex; align-items: center; gap: 12px;">
+      <span class="footer-copyright-text">&copy; 2026 Russell Longdon. All rights reserved.</span>
+      <a href="../attributions.html" class="footer-attribution-badge">Attributions</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
