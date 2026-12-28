@@ -564,7 +564,7 @@
 
 
                 <h3>Ownship Symbol</h3>
-                <p>A red aircraft icon with a white outline, rotated to your heading (or to your track when there is no heading data). A cyan line shows where your present track and ground speed will put you in 30 seconds. This represents your
+                <p>A red aircraft icon with a white outline, rotated to your heading (or to your track when there is no heading data). A dark blue line with a white outline shows where your present track and ground speed will put you in 30 seconds. This represents your
                     own aircraft as designated via <strong>Set as Ownship</strong> (see below).</p>
 
                 <h4>Setting Ownship from Traffic</h4>
@@ -1417,7 +1417,7 @@
                 <h3>Landings and Refuelling</h3>
                 <p>Mark an intermediate waypoint <strong>Land</strong> or <strong>Refuel</strong>.</p>
                 <ul>
-                    <li>The leg leaving it includes start, taxi and takeoff fuel again.</li>
+                    <li>The leg leaving it includes start, taxi and takeoff fuel again, if you have entered that figure.</li>
                     <li>With Refuel, enter the total you will leave with (<span class="label">Leave with</span>).
                         It can be planned ahead. Without it, fuel remaining is not shown past that point.</li>
                     <li>Time on the ground is not added to arrival times.</li>
@@ -1430,8 +1430,9 @@
                 <ul>
                     <li>From the Dynon fuel flow when it is arriving.</li>
                     <li>Otherwise from your planned gal/h while GPS ground speed is 40 kt or more, labeled
-                        <strong>est</strong>. Taxi and run-up are covered only by the profile's start/taxi/takeoff
-                        figure.</li>
+                        <strong>est</strong>. Taxi, takeoff and climb fuel are allowed for only if you enter the profile's
+                        <strong>Start, taxi and takeoff fuel</strong> figure (add your climb fuel to it). Left blank,
+                        nothing is assumed.</li>
                     <li>A <strong>gap</strong> label shows minutes that were not counted, and <strong>SV</strong> shows
                         the quantity SkyView itself reports, for comparison.</li>
                 </ul>
