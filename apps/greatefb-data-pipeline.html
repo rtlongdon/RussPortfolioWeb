@@ -30,7 +30,7 @@
     <a class="back-link" href="../software-hardware.html">&larr; All projects</a>
     <div class="app-icon" style="background:#8a6d3b;">&#128736;&#65039;</div>
     <h1>GreatEFB Data Pipeline</h1>
-    <p class="tagline">The offline data pipeline that builds GreatEFB's map data &mdash; sectional charts, airspace, airports, and elevation tiles from FAA source data.</p>
+    <p class="tagline">The offline data pipeline that builds GreatEFB's map data &mdash; charts, airspace, airports, airport diagrams, and elevation tiles.</p>
     <div style="display: flex; align-items: center; gap: 16px; margin-top: 16px; flex-wrap: wrap;">
       <span class="status-badge status-live" data-tip="Production pipeline in regular use." tabindex="0">Stable</span>
       <p style="font-size: 0.9rem; color: var(--text-muted); margin: 0;"><em>Living portfolio — everything subject to change.</em></p>
@@ -48,12 +48,14 @@
 
     <h2>Highlights</h2>
     <ul>
-      <li>Chart Generator converts FAA sectional charts into optimized MBTiles using GDAL</li>
+      <li>Chart Generator converts FAA Sectional, Terminal Area, Flyway, helicopter, and Grand Canyon charts into optimized MBTiles using GDAL</li>
       <li>Elevation baking produces grayscale elevation tiles, region by region</li>
       <li>Airspace Builder pulls Class B/C/D/E and Special Use Airspace from the FAA's ArcGIS REST API into regional SQLite databases</li>
       <li>AIS Builder builds airport/navaid supplement databases from FAA NASR/NFDC data</li>
       <li>A Flask-based regional HTTP server serves the built data (elevation, charts, airports, navaids, airspace) to the GreatEFB tablet app</li>
       <li>Script Director orchestrates the whole pipeline &mdash; elevation bake, airspace/AIS builders, NASR download+parse, and the update server</li>
+      <li>Airport diagrams generated region by region from OpenStreetMap data</li>
+      <li>Publishing safeguards: partial airspace builds and broken chart links are refused rather than shipped to the tablet</li>
       <li>All data is organized into regions aligned with the FAA's chart supplement regions</li>
     </ul>
 
@@ -76,7 +78,7 @@
   <div class="wrap">
     <p>Russ Longdon — software, hardware, and CNC projects.</p>
     <p class="footer-disclaimer">Living portfolio — everything subject to change.</p>
-    <p class="last-updated">Last updated: October 21, 2026</p>
+    <p class="last-updated">Last updated: December 27, 2026</p>
     <div style="margin-top: 16px; display: flex; align-items: center; gap: 12px;">
       <span class="footer-copyright-text">&copy; 2026 Russell Longdon. All rights reserved.</span>
       <a href="../attributions.html" class="footer-attribution-badge">Attributions</a>

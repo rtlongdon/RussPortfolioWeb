@@ -44,16 +44,35 @@
     <p>GreatEFB is a full-featured electronic flight bag that displays a moving map with airspace and airport overlays. It runs standalone using the tablet's own GPS stream, and optionally integrates with Dynon SkyView over WiFi &mdash; a SkyView datastream enriches the display and data with GDL90 traffic, NEXRAD weather, and other in-flight data. Useful whether or not SkyView is present.</p>
 
     <h2>Highlights</h2>
+    <h3>Map and charts</h3>
     <ul>
-      <li>Live moving map that runs standalone on the tablet's own GPS; a Dynon SkyView datastream enriches the display with GDL90 traffic, NEXRAD weather, and other in-flight data</li>
-      <li>Airspace and airport overlays, including TFRs</li>
-      <li>Flight plan mode with rubber-banding to adjust a route in flight</li>
-      <li>Weather data integration</li>
+      <li>Live moving map on the tablet's own GPS or a Dynon SkyView datastream</li>
+      <li>Sectional, Terminal Area, Flyway, helicopter, and Grand Canyon charts, picked by state on a map, with warnings for expired charts</li>
+      <li>Airport diagrams with runway dimensions and frequencies</li>
+      <li>Airspace labeled the way it appears on a chart, plus TFRs</li>
+      <li>Terrain coloring based on clearance from your current altitude</li>
+    </ul>
+    <h3>Flight planning</h3>
+    <ul>
+      <li>Add waypoints from a search box or the map, drag the route to change it in flight, and go Direct-To</li>
+      <li>Winds aloft from NOAA's GFS forecast grid, shown alongside FIS-B winds</li>
+      <li>A nav log with the current leg highlighted and fuel remaining at each waypoint and along the route line</li>
+      <li>Plan fuel stops, enter fuel on board at any waypoint, and have later legs use the corrected burn rate, with a low fuel notice</li>
+    </ul>
+    <h3>Weather, traffic, and NOTAMs</h3>
+    <ul>
+      <li>Weather from ground sources or in flight from FIS-B, including NEXRAD, AIRMETs, SIGMETs, and PIREPs</li>
+      <li>ADS-B traffic display from the SkyView datastream</li>
       <li>NOTAM access through the FAA's NOTAM Management Service (NMS), using production-level credentials issued by the FAA</li>
-      <li>Portrait-first layout for 7"+ tablets, with landscape/phone support</li>
-      <li>Transparently shares SkyView's UDP streams with up to three sibling apps (Approach Trainer, EFIS Display, SFD Android) running on the same tablet</li>
-      <li>GPS either from the SkyView datastream or the tablet's internal GPS</li>
-      <li>Routinely used in the aircraft on everyday flights alongside active development</li>
+      <li>Sunrise, sunset, and civil twilight times for each airport</li>
+    </ul>
+    <h3>Built for the cockpit</h3>
+    <ul>
+      <li>Old data looks old: a lost GPS is flagged on screen and stale avionics values are marked as stale</li>
+      <li>Faster startup, and interrupted chart and data downloads resume where they left off</li>
+      <li>Portrait-first layout for 7"+ tablets, with landscape and phone support</li>
+      <li>Shares SkyView's UDP streams with up to three sibling apps (Approach Trainer, EFIS Display, SFD Android) on the same tablet</li>
+      <li>Used in the aircraft on everyday flights alongside active development</li>
     </ul>
 
     <h2>Screenshots</h2>
@@ -76,7 +95,7 @@
     </div>
 
     <h2>Data generation tooling</h2>
-    <p>GreatEFB's map data (sectional charts, airspace, airports, elevation tiles) is built by a separate offline pipeline &mdash; see <a href="greatefb-data-pipeline.html">GreatEFB Data Pipeline</a>.</p>
+    <p>GreatEFB's map data (charts, airspace, airports, airport diagrams, elevation tiles) is built by a separate offline pipeline &mdash; see <a href="greatefb-data-pipeline.html">GreatEFB Data Pipeline</a>.</p>
 
     <h2>Documentation</h2>
     <ul>
@@ -96,7 +115,7 @@
   <div class="wrap">
     <p>Russ Longdon — software, hardware, and CNC projects.</p>
     <p class="footer-disclaimer">Living portfolio — everything subject to change.</p>
-    <p class="last-updated">Last updated: October 21, 2026</p>
+    <p class="last-updated">Last updated: December 27, 2026</p>
     <div style="margin-top: 16px; display: flex; align-items: center; gap: 12px;">
       <span class="footer-copyright-text">&copy; 2026 Russell Longdon. All rights reserved.</span>
       <a href="../attributions.html" class="footer-attribution-badge">Attributions</a>
